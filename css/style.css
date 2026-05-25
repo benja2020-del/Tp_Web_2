@@ -1,0 +1,485 @@
+/* style.css - EP4 BAHUMBU */
+
+/* Import des polices */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800&family=Lora:ital@0;1&display=swap');
+
+/* Variables globales */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --dark-blue: #1a252f;
+    --light-bg: #f8f9fa;
+    --text-dark: #2c3e50;
+    --text-muted: #6c757d;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+/* ========== NAVBAR ========== */
+.custom-navbar {
+    background: transparent;
+    padding: 1.2rem 0;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.custom-navbar.scrolled {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    padding: 0.8rem 0;
+}
+
+.custom-navbar.scrolled .navbar--brand,
+.custom-navbar.scrolled .nav--link {
+    color: var(--text-dark) !important;
+}
+
+.navbar--brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.navbar--brand span {
+    color: var(--secondary-color);
+}
+
+.nav--link {
+    font-weight: 600;
+    margin: 0 0.5rem;
+    color: var(--white);
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav--link:hover {
+    color: var(--secondary-color);
+}
+
+.nav--link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: width 0.3s;
+}
+
+.nav--link:hover::after,
+.nav--link.active::after {
+    width: 100%;
+}
+
+.btn-contact {
+    background: var(--secondary-color);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    color: white !important;
+}
+
+.btn-contact:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+/* ========== BOUTONS ========== */
+.btn-premium {
+    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-premium:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(52,152,219,0.3);
+    color: white;
+}
+
+.btn-outline-premium {
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 10px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: var(--transition);
+    background: transparent;
+}
+
+.btn-outline-premium:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-pay-now {
+    background: var(--secondary-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-block;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+}
+
+.btn-pay-now:hover {
+    background: #2980b9;
+    transform: scale(1.05);
+    color: white;
+}
+
+/* ========== SECTIONS ========== */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.section-title span {
+    color: var(--secondary-color);
+}
+
+.lead-text {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    border-left: 3px solid var(--secondary-color);
+    padding-left: 20px;
+}
+
+.body-text {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+/* Section Histoire */
+.section-histoire {
+    background: var(--white);
+}
+
+.image-stack {
+    position: relative;
+}
+
+.main-img {
+    border-radius: 20px;
+    width: 100%;
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--secondary-color);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.experience-badge .number {
+    font-size: 2rem;
+    font-weight: 800;
+    display: block;
+    line-height: 1;
+}
+
+.experience-badge .text {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Section Paiement */
+.section-paiement {
+    background: var(--light-bg);
+}
+
+.bg-dark-blue {
+    background: var(--dark-blue);
+    border-radius: 20px 0 0 20px;
+}
+
+.payment-wrapper {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Footer */
+.footer-premium {
+    background: var(--dark-blue);
+    color: var(--white);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--secondary-color);
+    padding-left: 5px;
+}
+
+.footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+}
+
+/* Cartes et formulaires */
+.card {
+    border: none;
+    border-radius: 20px;
+}
+
+.form-control-lg {
+    border-radius: 12px;
+    padding: 12px 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar--brand {
+        font-size: 1.4rem;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .bg-dark-blue {
+        border-radius: 20px 20px 0 0;
+    }
+    .experience-badge {
+        bottom: -10px;
+        right: -10px;
+        padding: 10px 15px;
+    }
+    .experience-badge .number {
+        font-size: 1.5rem;
+    }
+}
+
+/* Pages internes */
+.hero-page-sm {
+    min-height: 300px;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-page {
+    min-height: 500px;
+    background-size: cover;
+    background-position: center;
+}
+
+.bg-dark-blue {
+    background-color: var(--dark-blue);
+}
+
+.leader-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+.leader-card:hover {
+    transform: translateY(-10px);
+}
+
+.leader-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.leader-content {
+    padding: 20px;
+}
+
+.leader-name {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.leader-role {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+.service-date {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+}
+
+/* Alertes */
+.alert {
+    border-radius: 12px;
+}
+
+/* Progress bar */
+.progress {
+    border-radius: 10px;
+    background-color: #e9ecef;
+}
+
+/* Tables */
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Responsive table */
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.8rem;
+    }
+}
+
+/* Pour le menu collapse sur mobile : fond blanc */
+@media (max-width: 767.98px) {
+    .navbar-collapse {
+        background-color: white;
+        padding: 1rem;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+    .custom-navbar:not(.scrolled) .navbar-collapse .nav-link {
+        color: #2c3e50 !important; /* texte foncé pour lisibilité */
+    }
+    .custom-navbar .navbar-collapse .btn-outline-primary,
+    .custom-navbar .navbar-collapse .btn-primary,
+    .custom-navbar .navbar-collapse .btn-danger {
+        color: white !important; /* garder les boutons lisibles */
+    }
+}
+
+/* Amélioration du menu hamburger sur mobile */
+.navbar-collapse {
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 767.98px) {
+    .navbar-collapse {
+        background: white;
+        border-radius: 15px;
+        padding: 1rem;
+        margin-top: 0.5rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    /* Couleur des liens dans le menu déroulant */
+    .navbar-collapse .nav-link {
+        color: #2c3e50 !important;
+        font-weight: 500;
+        margin: 0.5rem 0;
+    }
+    .navbar-collapse .btn {
+        margin: 0.5rem 0;
+        width: 100%;
+        text-align: center;
+    }
+    /* Le bouton toggler (hamburger) doit être visible sur fond sombre de la navbar initiale */
+    .custom-navbar:not(.scrolled) .navbar-toggler {
+        color: white;
+        border-color: white;
+    }
+    .custom-navbar.scrolled .navbar-toggler {
+        color: #2c3e50;
+        border-color: #2c3e50;
+    }
+    /* Pour que le toggler reste visible sur fond transparent */
+    .navbar-toggler-icon {
+        filter: brightness(0) invert(1); /* blanc par défaut */
+    }
+    .custom-navbar.scrolled .navbar-toggler-icon {
+        filter: none; /* redevient sombre */
+    }
+}
+
+/* Correction du menu mobile : fond blanc et lisibilité */
+@media (max-width: 767.98px) {
+    .navbar-collapse {
+        background: white !important;
+        border-radius: 15px;
+        padding: 1rem;
+        margin-top: 0.8rem;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    /* Liens en couleur sombre */
+    .navbar-collapse .nav-link {
+        color: #2c3e50 !important;
+        font-weight: 500;
+        margin: 0.5rem 0;
+    }
+    /* Boutons dans le menu : plein largeur */
+    .navbar-collapse .btn {
+        width: 100%;
+        margin: 0.5rem 0;
+        text-align: center;
+    }
+    /* Icône du toggler : blanche sur fond transparent, sombre après scroll */
+    .navbar-toggler-icon {
+        filter: none;
+    }
+    .custom-navbar.scrolled .navbar-toggler-icon {
+        filter: none;
+    }
+    /* Bordure du toggler */
+    .custom-navbar:not(.scrolled) .navbar-toggler {
+        border-color: #2c3e50;
+    }
+    .custom-navbar.scrolled .navbar-toggler {
+        border-color: #2c3e50;
+    }
+}
